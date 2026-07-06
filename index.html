@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعمي الرقمي</title>
+    <style>
+        body { font-family: sans-serif; background: #f9f9f9; text-align: center; margin: 0; padding-bottom: 80px; }
+        .view { display: none; padding: 20px; }
+        .active { display: block; }
+        .card { background: white; padding: 15px; margin: 10px auto; border-radius: 10px; width: 90%; max-width: 400px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        button { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: white; padding: 15px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="view1" class="view active">
+        <h1>مرحباً بك في مطعمنا</h1>
+        <button onclick="showView('view2')">لنبدأ الطلب</button>
+    </div>
+
+    <div id="view2" class="view">
+        <h2>أدخل رقم الطاولة</h2>
+        <input type="number" id="tableNum" placeholder="مثال: 1" style="padding: 10px;">
+        <br><br>
+        <button onclick="saveTable()">تأكيد</button>
+    </div>
+
+    <div id="view3" class="view">
+        <h2>قائمة الطعام والمشروبات</h2>
+        
+        <h3>أكل تقليدي</h3>
+        <div class="card">كسكس باللحم - 900 دج <button onclick="add('كسكس باللحم', 900)">+</button></div>
+        <div class="card">شربة فريك - 300 دج <button onclick="add('شربة فريك', 300)">+</button></div>
+        
+        <h3>أكل سريع</h3>
+        <div class="card">بيتزا مارغريتا - 800 دج <button onclick="add('بيتزا مارغريتا', 800)">+</button></div>
+        <div class="card">برجر دجاج - 600 دج <button onclick="add('برجر دجاج', 600)">+</button></div>
+        
+        <h3>مشروبات</h3>
+        <div class="card">عصير برتقال - 150 دج <button onclick="add('عصير برتقال', 150)">+</button></div>
+    </div>
+
+    <div id="cartBar" class="cart-bar">
+        <p id="totalDisplay">الإجمالي: 0 دج</p>
+        <button onclick="sendOrder()" style="background: #007bff;">إرسال الطلب</button>
+    </div>
+
+    <script>
+        let total = 0;
+        let currentTable = "";
+
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        function saveTable() {
+            let num = document.getElementById('tableNum').value;
+            if(!num) return alert("الرجاء إدخال رقم الطاولة");
+            currentTable = num;
+            showView('view3');
+            document.getElementById('cartBar').style.display = 'block';
+        }
+
+        function add(name, price) {
+            total += price;
+            document.getElementById('totalDisplay').innerText = "الإجمالي: " + total + " دج";
+        }
+
+        function sendOrder() {
+            alert("يرجى الانتظار، لقد تم إرسال طلبك للطاولة رقم " + currentTable + ". الإجمالي: " + total + " دج");
+        }
+    </script>
+</body>
+</html>
