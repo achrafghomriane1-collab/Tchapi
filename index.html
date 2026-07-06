@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة طعام مطعمي</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; text-align: center; padding: 20px; }
+        .card { background: white; padding: 15px; margin: 10px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #333; color: white; padding: 15px; }
+    </style>
+</head>
+<body>
+
+    <h1>مرحباً بك في مطعمنا</h1>
+    <label>رقم الطاولة: </label>
+    <input type="number" id="tableNum" placeholder="أدخل رقم طاولتك">
+
+    <div id="menu">
+        <h2>الأكل التقليدي</h2>
+        <div class="card">كسكس باللحم - 900 دج <button onclick="addToCart('كسكس باللحم', 900)">طلب</button></div>
+        <div class="card">شربة فريك - 300 دج <button onclick="addToCart('شربة فريك', 300)">طلب</button></div>
+        
+        <h2>أكل سريع</h2>
+        <div class="card">بيتزا مارغريتا - 800 دج <button onclick="addToCart('بيتزا مارغريتا', 800)">طلب</button></div>
+        <div class="card">برجر لحم - 700 دج <button onclick="addToCart('برجر لحم', 700)">طلب</button></div>
+        
+        <h2>مشروبات</h2>
+        <div class="card">عصير برتقال - 150 دج <button onclick="addToCart('عصير برتقال', 150)">طلب</button></div>
+    </div>
+
+    <div class="cart-bar">
+        <p id="total">الإجمالي: 0 دج</p>
+        <button onclick="sendOrder()" style="background: #007bff;">إرسال الطلب</button>
+    </div>
+
+    <script>
+        let total = 0;
+        function addToCart(name, price) {
+            total += price;
+            document.getElementById('total').innerText = "الإجمالي: " + total + " دج";
+        }
+        function sendOrder() {
+            let table = document.getElementById('tableNum').value;
+            if(!table) { alert("يرجى إدخال رقم الطاولة أولاً!"); return; }
+            alert("يرجى الانتظار، لقد تم إرسال طلبك للطاولة رقم " + table);
+        }
+    </script>
+</body>
+</html>
